@@ -2,478 +2,1203 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Какой ты античный философ? 🏛</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<title>Душа античности: кто ты из великих?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Cormorant Garamond', serif;
-    background:
-      radial-gradient(ellipse at top, #f5ecd7 0%, #e8d9b0 50%, #c9b188 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    color: #3a2a1a;
-    overflow-x: hidden;
+  :root{
+    --marble:#FAF6EE;
+    --sand:#E8D9BC;
+    --sand-deep:#D4B896;
+    --terracotta:#B84A2B;
+    --terracotta-soft:#C65D3C;
+    --olive:#4A5D23;
+    --olive-dark:#3A4A1C;
+    --gold:#C9A961;
+    --gold-deep:#A8873F;
+    --ink:#2C2416;
+    --ink-soft:#5A4A33;
+    --shadow:rgba(44,36,22,.15);
   }
-
-  /* Декоративный меандр сверху и снизу */
-  body::before, body::after {
-    content: "";
-    position: fixed;
-    left: 0; right: 0;
-    height: 30px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    color:var(--ink);
+    background:var(--marble);
     background-image:
-      repeating-linear-gradient(90deg,
-        #8b6f47 0 10px, transparent 10px 20px,
-        #8b6f47 20px 30px, transparent 30px 40px);
-    opacity: 0.4;
-    z-index: 0;
+      radial-gradient(ellipse at 20% 10%, rgba(201,169,97,.08), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(184,74,43,.06), transparent 50%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0 0.65  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.6;
   }
-  body::before { top: 0; }
-  body::after { bottom: 0; }
+  h1,h2,h3,h4,.serif{font-family:'Cinzel',serif;letter-spacing:.04em}
+  .screen{display:none;min-height:100vh;padding:2rem 1.25rem;animation:fadeIn .7s ease}
+  .screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  .container {
-    background: rgba(255, 250, 235, 0.92);
-    border: 3px double #8b6f47;
-    border-radius: 12px;
-    padding: 50px 40px;
-    max-width: 680px;
-    width: 100%;
-    box-shadow:
-      0 20px 60px rgba(80, 50, 20, 0.3),
-      inset 0 0 40px rgba(200, 170, 120, 0.2);
-    position: relative;
-    z-index: 1;
-    backdrop-filter: blur(4px);
+  /* ---------- ГЛАВНАЯ ---------- */
+  .hero{max-width:880px;text-align:center;position:relative}
+  .meander{
+    display:block;margin:0 auto 1.5rem;height:28px;width:260px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 28'><g fill='none' stroke='%23A8873F' stroke-width='1.5'><path d='M0 14 H260 M0 6 H260 M0 22 H260'/><g stroke='%23C9A961' stroke-width='1.2'><path d='M20 6 v16 h12 v-12 h-8 v8 M50 6 v16 h12 v-12 h-8 v8 M80 6 v16 h12 v-12 h-8 v8 M110 6 v16 h12 v-12 h-8 v8 M140 6 v16 h12 v-12 h-8 v8 M170 6 v16 h12 v-12 h-8 v8 M200 6 v16 h12 v-12 h-8 v8 M230 6 v16 h12 v-12 h-8 v8'/></g></g></svg>") no-repeat center/contain;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5.5vw,3.6rem);
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+    margin-bottom:.6rem;
+  }
+  .hero h1 .accent{color:var(--terracotta);font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500}
+  .hero .sub{
+    font-size:clamp(1.05rem,2.2vw,1.35rem);
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:2rem;
+    max-width:640px;
+    margin-left:auto;margin-right:auto;
+  }
+  .hero .desc{
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    max-width:680px;
+    margin:0 auto 2.5rem;
+  }
+  .columns{
+    display:flex;justify-content:center;gap:1.5rem;margin:2rem 0;
+    opacity:.85;
+  }
+  .columns svg{width:44px;height:110px;filter:drop-shadow(0 4px 6px var(--shadow))}
+  .btn{
+    display:inline-block;
+    font-family:'Cinzel',serif;
+    font-weight:500;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:.95rem;
+    padding:1.05rem 2.6rem;
+    color:var(--marble);
+    background:linear-gradient(135deg,var(--terracotta) 0%,var(--terracotta-soft) 100%);
+    border:none;
+    border-radius:2px;
+    cursor:pointer;
+    position:relative;
+    box-shadow:0 8px 24px rgba(184,74,43,.28), inset 0 1px 0 rgba(255,255,255,.15);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn::before,.btn::after{
+    content:'';position:absolute;width:14px;height:14px;border:1.5px solid var(--gold);
+  }
+  .btn::before{top:-6px;left:-6px;border-right:none;border-bottom:none}
+  .btn::after{bottom:-6px;right:-6px;border-left:none;border-top:none}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(184,74,43,.35)}
+  .btn.ghost{
+    background:transparent;color:var(--ink);
+    box-shadow:none;border:1.5px solid var(--gold-deep);
+  }
+  .btn.ghost::before,.btn.ghost::after{display:none}
+  .btn.ghost:hover{background:rgba(201,169,97,.08)}
+  .meta{
+    margin-top:2.2rem;font-size:.95rem;color:var(--ink-soft);font-style:italic;
+  }
+  .meta b{color:var(--terracotta);font-style:normal;font-weight:600}
+
+  /* ---------- ТЕСТ ---------- */
+  .quiz-wrap{max-width:760px;width:100%;margin:0 auto}
+  .progress-bar{
+    height:3px;background:rgba(44,36,22,.1);border-radius:2px;overflow:hidden;margin-bottom:2rem;
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--terracotta));
+    width:0;transition:width .5s ease;
+  }
+  .q-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:1.2rem;
+  }
+  .q-meta .num{color:var(--terracotta);font-weight:600}
+  .question{
+    font-size:clamp(1.35rem,3vw,1.85rem);
+    font-weight:500;
+    line-height:1.35;
+    margin-bottom:2rem;
+    color:var(--ink);
+  }
+  .question .lead{
+    display:block;font-style:italic;color:var(--ink-soft);font-weight:400;
+    font-size:.95em;margin-bottom:.5rem;
+  }
+  .options{display:flex;flex-direction:column;gap:.85rem}
+  .option{
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(168,135,63,.25);
+    padding:1.1rem 1.4rem;
+    font-size:1.1rem;
+    color:var(--ink);
+    cursor:pointer;
+    text-align:left;
+    border-radius:3px;
+    transition:all .25s ease;
+    font-family:'Cormorant Garamond',serif;
+    line-height:1.45;
+    position:relative;
+    backdrop-filter:blur(4px);
+  }
+  .option:hover{
+    background:rgba(255,255,255,.85);
+    border-color:var(--gold);
+    transform:translateX(4px);
+    box-shadow:0 4px 14px var(--shadow);
+  }
+  .option::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--gold);transform:scaleY(0);transition:transform .25s;
+  }
+  .option:hover::before{transform:scaleY(1)}
+  .option.selected{
+    background:linear-gradient(135deg,rgba(201,169,97,.18),rgba(184,74,43,.08));
+    border-color:var(--terracotta);
+  }
+  .quiz-nav{
+    display:flex;justify-content:space-between;margin-top:2rem;gap:1rem;
+  }
+  .nav-btn{
+    font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;
+    padding:.7rem 1.4rem;background:transparent;border:1px solid var(--gold-deep);
+    color:var(--ink);cursor:pointer;border-radius:2px;transition:all .2s;
+  }
+  .nav-btn:hover:not(:disabled){background:rgba(201,169,97,.12)}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed}
+  .nav-btn.primary{background:var(--olive-dark);color:var(--marble);border-color:var(--olive-dark)}
+  .nav-btn.primary:hover:not(:disabled){background:var(--olive)}
+
+  /* ---------- ОБРАБОТКА ---------- */
+  .processing{text-align:center;max-width:500px}
+  .oracle{
+    width:160px;height:160px;margin:0 auto 2rem;position:relative;
+  }
+  .oracle-ring{
+    position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;
+    animation:spin 12s linear infinite;
+  }
+  .oracle-ring.inner{inset:20px;border-style:dashed;animation:spin 8s linear infinite reverse}
+  .oracle-ring.core{inset:40px;border-color:var(--terracotta);animation:pulse 2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+  .oracle-glyph{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:2.5rem;color:var(--terracotta);
+  }
+  .processing h2{font-size:1.8rem;margin-bottom:.8rem;color:var(--ink)}
+  .processing p{color:var(--ink-soft);font-style:italic;font-size:1.15rem;margin-bottom:1.5rem}
+  .phase{font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);min-height:1.5em}
+
+  /* ---------- РЕЗУЛЬТАТ ---------- */
+  .result-wrap{max-width:900px;width:100%;margin:0 auto;padding:2rem 0}
+  .result-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(232,217,188,.4));
+    border:1px solid rgba(168,135,63,.3);
+    border-radius:4px;
+    padding:clamp(1.5rem,4vw,3rem);
+    box-shadow:0 20px 60px var(--shadow);
+    position:relative;
+    backdrop-filter:blur(6px);
+  }
+  .result-card::before,.result-card::after{
+    content:'';position:absolute;width:40px;height:40px;border:1.5px solid var(--gold);
+  }
+  .result-card::before{top:12px;left:12px;border-right:none;border-bottom:none}
+  .result-card::after{bottom:12px;right:12px;border-left:none;border-top:none}
+  .result-label{
+    text-align:center;font-family:'Cinzel',serif;letter-spacing:.3em;text-transform:uppercase;
+    font-size:.75rem;color:var(--gold-deep);margin-bottom:.6rem;
+  }
+  .portrait{
+    width:180px;height:180px;margin:0 auto 1.5rem;position:relative;
+  }
+  .portrait-frame{
+    width:100%;height:100%;border-radius:50%;
+    background:linear-gradient(135deg,var(--sand),var(--sand-deep));
+    border:3px solid var(--gold);
+    box-shadow:0 10px 30px var(--shadow), inset 0 0 30px rgba(44,36,22,.15);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .portrait-frame svg{width:100%;height:100%}
+  .result-name{
+    text-align:center;font-size:clamp(2rem,5vw,3rem);font-weight:600;
+    color:var(--ink);margin-bottom:.3rem;
+  }
+  .result-type{
+    text-align:center;font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);
+    color:var(--terracotta);margin-bottom:2rem;
+  }
+  .result-dates{
+    text-align:center;font-size:.9rem;color:var(--ink-soft);letter-spacing:.1em;
+    margin-bottom:2rem;font-family:'Cinzel',serif;
+  }
+  .divider{
+    height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:1.8rem 0;
+  }
+  .section-title{
+    font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:.8rem;
+  }
+  .portrait-text{
+    font-size:1.12rem;line-height:1.75;color:var(--ink);margin-bottom:1.5rem;
+    text-align:justify;hyphens:auto;
+  }
+  .portrait-text p{margin-bottom:1rem}
+  .portrait-text .drop::first-letter{
+    font-family:'Cinzel',serif;font-size:3.2rem;float:left;line-height:.9;
+    padding:.2rem .6rem 0 0;color:var(--terracotta);font-weight:600;
+  }
+  .traits{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0;
+  }
+  .trait{
+    padding:1rem 1.2rem;background:rgba(255,255,255,.5);border-left:2px solid var(--gold);
+    border-radius:2px;
+  }
+  .trait h4{font-size:.95rem;color:var(--terracotta);margin-bottom:.3rem;font-weight:600}
+  .trait p{font-size:1rem;color:var(--ink-soft);line-height:1.5}
+  .address{
+    margin-top:1.5rem;padding:1.5rem;
+    background:linear-gradient(135deg,rgba(184,74,43,.06),rgba(201,169,97,.08));
+    border:1px solid rgba(184,74,43,.2);border-radius:3px;
+    font-style:italic;font-size:1.15rem;line-height:1.7;color:var(--ink);
+    position:relative;
+  }
+  .address::before{
+    content:'"';position:absolute;top:-10px;left:14px;
+    font-family:'Cinzel',serif;font-size:4rem;color:var(--terracotta);line-height:1;
+  }
+  .address p{padding-left:1.5rem}
+  .result-actions{
+    display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;
+  }
+  .runner-ups{
+    margin-top:2rem;padding-top:1.5rem;border-top:1px dashed rgba(168,135,63,.4);
+    text-align:center;
+  }
+  .runner-ups h4{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.8rem}
+  .runner-chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+  .chip{
+    padding:.4rem .9rem;background:rgba(255,255,255,.6);border:1px solid rgba(168,135,63,.3);
+    border-radius:20px;font-size:.9rem;color:var(--ink-soft);font-style:italic;
   }
 
-  /* Угловые орнаменты */
-  .corner {
-    position: absolute;
-    width: 40px; height: 40px;
-    border: 2px solid #8b6f47;
-  }
-  .corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
-  .corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
-  .corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
-  .corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
-
-  h1 {
-    font-family: 'Cinzel', serif;
-    font-size: 2.4em;
-    text-align: center;
-    color: #5c3a1e;
-    margin-bottom: 10px;
-    letter-spacing: 2px;
-    text-shadow: 1px 1px 2px rgba(200, 170, 120, 0.5);
+  /* ---------- АДАПТИВ ---------- */
+  @media (max-width:640px){
+    .screen{padding:1.5rem 1rem}
+    .columns svg{width:32px;height:80px}
+    .columns{gap:.8rem}
+    .portrait{width:140px;height:140px}
+    .result-card{padding:1.5rem 1.2rem}
+    .btn{padding:.9rem 1.8rem;font-size:.85rem}
+    .quiz-nav{flex-direction:column-reverse}
+    .nav-btn{width:100%}
   }
 
-  .subtitle {
-    text-align: center;
-    font-style: italic;
-    font-size: 1.2em;
-    color: #7a5a3a;
-    margin-bottom: 30px;
-  }
-
-  .divider {
-    text-align: center;
-    margin: 20px 0;
-    color: #8b6f47;
-    font-size: 1.5em;
-    letter-spacing: 10px;
-  }
-
-  /* Прогресс-бар */
-  .progress {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 30px;
-  }
-  .progress-dot {
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: #d4c29a;
-    border: 1px solid #8b6f47;
-    transition: all 0.4s;
-  }
-  .progress-dot.active {
-    background: #8b6f47;
-    transform: scale(1.2);
-    box-shadow: 0 0 10px rgba(139, 111, 71, 0.6);
-  }
-
-  /* Экраны */
-  .screen {
-    display: none;
-    animation: fadeIn 0.6s ease;
-  }
-  .screen.active { display: block; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .question {
-    font-size: 1.4em;
-    text-align: center;
-    margin-bottom: 30px;
-    font-weight: 600;
-    color: #3a2a1a;
-    line-height: 1.4;
-  }
-
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .option {
-    background: linear-gradient(135deg, #fff8e1 0%, #f0e2bf 100%);
-    border: 2px solid #b89968;
-    border-radius: 8px;
-    padding: 16px 20px;
-    cursor: pointer;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1em;
-    text-align: left;
-    transition: all 0.3s;
-    color: #3a2a1a;
-    line-height: 1.4;
-  }
-
-  .option:hover {
-    background: linear-gradient(135deg, #fff 0%, #f5e6c0 100%);
-    border-color: #8b6f47;
-    transform: translateX(5px);
-    box-shadow: -5px 5px 15px rgba(139, 111, 71, 0.25);
-  }
-
-  .option:active { transform: translateX(2px); }
-
-  /* Кнопки */
-  .btn {
-    font-family: 'Cinzel', serif;
-    background: linear-gradient(135deg, #8b6f47 0%, #5c3a1e 100%);
-    color: #fff8e1;
-    border: none;
-    padding: 14px 40px;
-    font-size: 1.1em;
-    border-radius: 6px;
-    cursor: pointer;
-    letter-spacing: 2px;
-    margin-top: 20px;
-    transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(92, 58, 30, 0.4);
-  }
-
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(92, 58, 30, 0.6);
-  }
-
-  .btn-center { display: block; margin: 20px auto 0; }
-
-  /* Результат */
-  .result-icon {
-    font-size: 5em;
-    text-align: center;
-    margin: 10px 0;
-    animation: bounce 1s ease;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-  .result-title {
-    font-family: 'Cinzel', serif;
-    text-align: center;
-    font-size: 2em;
-    color: #5c3a1e;
-    margin-bottom: 20px;
-  }
-
-  .result-teachers {
-    text-align: center;
-    font-style: italic;
-    color: #7a5a3a;
-    margin-bottom: 20px;
-    font-size: 1.1em;
-  }
-
-  .result-text {
-    background: rgba(255, 248, 225, 0.6);
-    border-left: 4px solid #8b6f47;
-    padding: 20px;
-    margin: 20px 0;
-    font-size: 1.15em;
-    line-height: 1.6;
-  }
-
-  .result-advice {
-    background: rgba(139, 111, 71, 0.1);
-    padding: 15px 20px;
-    border-radius: 6px;
-    margin-top: 15px;
-    font-size: 1.05em;
-  }
-
-  .result-advice strong {
-    color: #5c3a1e;
-    font-family: 'Cinzel', serif;
-  }
-
-  .start-icon {
-    text-align: center;
-    font-size: 4em;
-    margin: 20px 0;
-  }
-
-  .intro-text {
-    text-align: center;
-    font-size: 1.2em;
-    line-height: 1.6;
-    margin: 20px 0;
-    color: #5c3a1e;
-  }
-
-  @media (max-width: 600px) {
-    .container { padding: 30px 20px; }
-    h1 { font-size: 1.7em; }
-    .question { font-size: 1.15em; }
-    .option { font-size: 1em; padding: 12px 15px; }
-  }
+  /* Скрытый класс */
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="corner tl"></div>
-  <div class="corner tr"></div>
-  <div class="corner bl"></div>
-  <div class="corner br"></div>
-
-  <!-- СТАРТОВЫЙ ЭКРАН -->
-  <div class="screen active" id="start-screen">
-    <h1>КАКОЙ ТЫ АНТИЧНЫЙ ФИЛОСОФ?</h1>
-    <div class="subtitle">— Ἐν ἀρχῇ ἦν ὁ λόγος —</div>
-    <div class="divider">❦ ❦ ❦</div>
-    <div class="start-icon">🏛️</div>
-    <p class="intro-text">
-      Пройди 5 вопросов и узнай, к какой великой философской школе
-      принадлежит твоя душа — стоиков, эпикурейцев, киников, платоников,
-      аристотеликов или софистов?
+<!-- ============ ГЛАВНАЯ ============ -->
+<section id="screen-home" class="screen active">
+  <div class="hero">
+    <span class="meander" aria-hidden="true"></span>
+    <div class="columns" aria-hidden="true">
+      <svg viewBox="0 0 44 110"><g fill="#D4B896" stroke="#A8873F" stroke-width=".8">
+        <rect x="4" y="8" width="36" height="6"/><rect x="2" y="4" width="40" height="4"/>
+        <rect x="8" y="14" width="4" height="88"/><rect x="16" y="14" width="4" height="88"/>
+        <rect x="24" y="14" width="4" height="88"/><rect x="32" y="14" width="4" height="88"/>
+        <rect x="2" y="102" width="40" height="4"/><rect x="4" y="106" width="36" height="4"/>
+      </g></svg>
+      <svg viewBox="0 0 44 110"><g fill="#D4B896" stroke="#A8873F" stroke-width=".8">
+        <rect x="4" y="8" width="36" height="6"/><rect x="2" y="4" width="40" height="4"/>
+        <rect x="8" y="14" width="4" height="88"/><rect x="16" y="14" width="4" height="88"/>
+        <rect x="24" y="14" width="4" height="88"/><rect x="32" y="14" width="4" height="88"/>
+        <rect x="2" y="102" width="40" height="4"/><rect x="4" y="106" width="36" height="4"/>
+      </g></svg>
+      <svg viewBox="0 0 44 110"><g fill="#D4B896" stroke="#A8873F" stroke-width=".8">
+        <rect x="4" y="8" width="36" height="6"/><rect x="2" y="4" width="40" height="4"/>
+        <rect x="8" y="14" width="4" height="88"/><rect x="16" y="14" width="4" height="88"/>
+        <rect x="24" y="14" width="4" height="88"/><rect x="32" y="14" width="4" height="88"/>
+        <rect x="2" y="102" width="40" height="4"/><rect x="4" y="106" width="36" height="4"/>
+      </g></svg>
+    </div>
+    <h1>Душа античности<br><span class="accent">— кто ты из великих?</span></h1>
+    <p class="sub">Психологическое путешествие сквозь восемнадцать характеров Эллады</p>
+    <p class="desc">
+      Восемнадцать вопросов — о любви и гневе, об одиночестве и дружбе, о правде и компромиссе,
+      о радости и конечности жизни. Без правильных ответов. Без оценок.
+      Только ты — и зеркало, в котором отразится один из голосов, звучавших над Средиземным морем
+      две с половиной тысячи лет назад.
     </p>
-    <button class="btn btn-center" onclick="startQuiz()">НАЧАТЬ ИСПЫТАНИЕ</button>
+    <button class="btn" onclick="startQuiz()">Начать путешествие</button>
+    <p class="meta"><b>18 вопросов</b> · около 6 минут · результат — один из 18 авторов</p>
   </div>
+</section>
 
-  <!-- ЭКРАНЫ ВОПРОСОВ -->
-  <div class="screen" id="quiz-screen">
-    <div class="progress" id="progress"></div>
-    <div class="question" id="question"></div>
-    <div class="options" id="options"></div>
+<!-- ============ ТЕСТ ============ -->
+<section id="screen-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+    <div class="q-meta">
+      <span>Вопрос <span class="num" id="qNum">1</span> из <span id="qTotal">18</span></span>
+      <span id="qTheme" style="font-style:italic;text-transform:none;letter-spacing:.05em"></span>
+    </div>
+    <h2 class="question" id="qText"></h2>
+    <div class="options" id="qOptions"></div>
+    <div class="quiz-nav">
+      <button class="nav-btn" id="btnBack" onclick="prevQuestion()" disabled>← Назад</button>
+      <button class="nav-btn primary" id="btnNext" onclick="nextQuestion()" disabled>Далее →</button>
+    </div>
   </div>
+</section>
 
-  <!-- ЭКРАН РЕЗУЛЬТАТА -->
-  <div class="screen" id="result-screen">
-    <div class="result-icon" id="result-icon"></div>
-    <div class="result-title" id="result-title"></div>
-    <div class="result-teachers" id="result-teachers"></div>
-    <div class="divider">❦</div>
-    <div class="result-text" id="result-text"></div>
-    <div class="result-advice" id="result-advice"></div>
-    <button class="btn btn-center" onclick="restart()">ПРОЙТИ ЗАНОВО</button>
+<!-- ============ ОБРАБОТКА ============ -->
+<section id="screen-processing" class="screen">
+  <div class="processing">
+    <div class="oracle">
+      <div class="oracle-ring"></div>
+      <div class="oracle-ring inner"></div>
+      <div class="oracle-ring core"></div>
+      <div class="oracle-glyph">Ω</div>
+    </div>
+    <h2>Пифия склоняется над треножником…</h2>
+    <p id="procText">Слушаем отклик твоей души в эхе античных голосов</p>
+    <div class="phase" id="procPhase">· · ·</div>
   </div>
-</div>
+</section>
+
+<!-- ============ РЕЗУЛЬТАТ ============ -->
+<section id="screen-result" class="screen">
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-label">Твоя душа в зеркале античности</div>
+      <div class="portrait"><div class="portrait-frame" id="portraitFrame"></div></div>
+      <h2 class="result-name" id="rName"></h2>
+      <div class="result-type" id="rType"></div>
+      <div class="result-dates" id="rDates"></div>
+      <div class="divider"></div>
+      <div class="portrait-text" id="rPortrait"></div>
+      <div class="divider"></div>
+      <div class="section-title">Грани характера</div>
+      <div class="traits" id="rTraits"></div>
+      <div class="divider"></div>
+      <div class="section-title">Обращение к тебе</div>
+      <div class="address" id="rAddress"></div>
+      <div class="runner-ups">
+        <h4>А также близки тебе по духу</h4>
+        <div class="runner-chips" id="rRunners"></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn ghost" onclick="restart()">Пройти ещё раз</button>
+        <button class="btn" onclick="shareResult()">Поделиться</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
-  const questions = [
-    {
-      q: "Ты случайно разбил свою любимую кружку. Твоя реакция?",
-      options: [
-        { text: "Спокойно приму это. Вещи хрупки, а мой внутренний покой важнее.", letter: "А" },
-        { text: "Немного расстроюсь, но быстро утешусь чаем и беседой с друзьями.", letter: "Б" },
-        { text: "Засмеюсь над тем, как люди привязаны к вещам, и пойду пить из ладоней.", letter: "В" },
-        { text: "Пойму, что материальный мир иллюзорен, и обращусь к поиску вечной истины.", letter: "Г" },
-        { text: "Проанализирую, почему это произошло, и сделаю выводы на будущее.", letter: "Д" },
-        { text: "Докажу всем, что эта потеря была скрытым благом и знаком судьбы.", letter: "Е" }
-      ]
-    },
-    {
-      q: "Что для тебя является главной целью жизни?",
-      options: [
-        { text: "Жить в согласии с разумом, исполнять долг и стойко переносить трудности.", letter: "А" },
-        { text: "Достичь душевного покоя и наслаждаться простыми, безопасными радостями.", letter: "Б" },
-        { text: "Быть свободным от предрассудков и жить естественно, как животное.", letter: "В" },
-        { text: "Созерцать мир вечных идей и стремиться к абсолютному благу.", letter: "Г" },
-        { text: "Достичь счастья через «золотую середину» и развитие талантов.", letter: "Д" },
-        { text: "Научиться убеждать других, побеждать в спорах и добиваться успеха.", letter: "Е" }
-      ]
-    },
-    {
-      q: "Как ты относишься к богатству и роскоши?",
-      options: [
-        { text: "Это «безразличные вещи». Главное — добродетель.", letter: "А" },
-        { text: "Богатство нужно, только если не приносит тревог. Лучше скромный достаток.", letter: "Б" },
-        { text: "Богатство — это оковы. Я бы жил в бочке на площади.", letter: "В" },
-        { text: "Истинное богатство — это богатство души и познание идеальной красоты.", letter: "Г" },
-        { text: "Богатство — инструмент. Им нужно грамотно управлять, соблюдая меру.", letter: "Д" },
-        { text: "Богатство — показатель успеха, ума и умения вести дела.", letter: "Е" }
-      ]
-    },
-    {
-      q: "Твой главный метод познания мира?",
-      options: [
-        { text: "Самонаблюдение, контроль эмоций и следование внутреннему Логосу.", letter: "А" },
-        { text: "Чувственный опыт, избегание боли и поиск удовольствий.", letter: "Б" },
-        { text: "Прямое действие, провокация, сарказм и разоблачение лжи.", letter: "В" },
-        { text: "Диалектика, математика, воспоминание душой мира идей.", letter: "Г" },
-        { text: "Эмпирическое наблюдение, классификация, логика и анализ причин.", letter: "Д" },
-        { text: "Риторика, искусство спора, поиск сильных аргументов в любую сторону.", letter: "Е" }
-      ]
-    },
-    {
-      q: "В городе появился несправедливый правитель. Твои действия?",
-      options: [
-        { text: "Буду стойко переносить это, сохраняя внутреннюю свободу и достоинство.", letter: "А" },
-        { text: "Постараюсь держаться в тени и наслаждаться жизнью с друзьями.", letter: "Б" },
-        { text: "Выйду на площадь и в лицо назову его тираном и рабом страстей.", letter: "В" },
-        { text: "Напишу трактат об «Идеальном государстве», где правят мудрецы.", letter: "Г" },
-        { text: "Изучу политику и предложу реформу через создание правильных законов.", letter: "Д" },
-        { text: "Стану его советником, используя красноречие в своих интересах.", letter: "Е" }
-      ]
+/* =========================================================
+   15 ПСИХОЛОГИЧЕСКИХ ШКАЛ
+   0. Рациональность        1. Эмоциональная глубина
+   2. Индивидуализм         3. Коллективизм / гражданственность
+   4. Активность / действие 5. Созерцательность / рефлексия
+   6. Традиционализм        7. Новаторство / бунт
+   8. Оптимизм              9. Скептицизм / пессимизм
+   10. Страстность          11. Умеренность / гармония
+   12. Ирония / сарказм     13. Духовность / идеализм
+   14. Эпичность / серьёзность
+   ========================================================= */
+
+const S = {
+  R:0, E:1, I:2, C:3, A:4, T:5, TR:6, N:7, O:8, SK:9,
+  P:10, M:11, IR:12, SP:13, EP:14
+};
+
+// Вектор ответа: [R,E,I,C,A,T,TR,N,O,SK,P,M,IR,SP,EP]
+const v = (...xs)=>xs;
+
+const questions = [
+  {
+    theme:'Утро и начало дня',
+    text:'Ты просыпаешься с ощущением, что впереди — целый день, полный дел и людей. Что ты чувствуешь первым?',
+    options:[
+      {t:'Спокойную ясность: у меня есть план, и я буду его держать.', s:v(2,0,0,1,1,1,1,0,1,0,0,2,0,0,1)},
+      {t:'Предвкушение — день обещает встречи, вкусные слова, смех.', s:v(0,2,0,1,2,0,0,0,2,0,2,0,0,0,0)},
+      {t:'Тревожный подъём: нужно что-то успеть, что-то изменить, кого-то защитить.', s:v(0,2,0,2,2,0,0,1,0,1,2,0,0,0,1)},
+      {t:'Лёгкую усталость: день — это ещё одна ступень, которую я уже проходил.', s:v(1,1,1,0,0,2,1,0,0,2,0,1,1,1,1)},
+      {t:'Жадное любопытство: а что нового я сегодня пойму?', s:v(2,1,1,0,1,2,0,2,1,0,1,0,0,1,1)}
+    ]
+  },
+  {
+    theme:'Конфликт',
+    text:'В кругу близких людей двое спорят, и один из них — откровенно не прав, но очень уверен в себе. Ты…',
+    options:[
+      {t:'Говоришь прямо, даже если станет неловко: правда важнее спокойствия.', s:v(1,1,2,0,2,0,0,2,0,0,2,0,0,1,1)},
+      {t:'Мягко переводишь разговор: не стоит портить вечер ради спора.', s:v(1,1,0,2,0,1,1,0,1,0,0,2,0,0,0)},
+      {t:'Включаешь иронию — пусть каждый сам поймёт, кто прав.', s:v(2,0,1,0,1,1,0,1,0,1,0,1,2,0,0)},
+      {t:'Молча наблюдаешь: пусть столкновение само расставит всё по местам.', s:v(2,0,1,0,0,2,0,0,0,2,0,1,1,1,1)},
+      {t:'Встаёшь на сторону слабого, даже если он не прав — несправедливость нестерпима.', s:v(0,2,1,1,2,0,0,1,0,1,2,0,0,1,1)}
+    ]
+  },
+  {
+    theme:'Одиночество',
+    text:'Тебе предстоит провести несколько дней в полном уединении. Что ты обнаружишь в себе?',
+    options:[
+      {t:'Глубокую тишину, в которой наконец слышно собственные мысли.', s:v(2,1,2,0,0,2,0,1,0,1,0,1,0,2,1)},
+      {t:'Тоску по голосам, по смеху, по прикосновениям — я создан для людей.', s:v(0,2,0,2,1,0,0,0,1,0,1,0,0,0,0)},
+      {t:'Раздражение на себя — и желание срочно что-то сделать, переделать, написать.', s:v(1,2,1,0,2,0,0,1,0,1,2,0,0,0,1)},
+      {t:'Радость: наконец-то можно читать, думать, ни перед кем не притворяться.', s:v(2,1,2,0,0,2,0,1,0,1,0,1,1,2,1)},
+      {t:'Странное беспокойство — будто одиночество задаёт мне вопросы, на которые я не хочу отвечать.', s:v(1,2,1,0,0,2,0,0,0,2,1,0,0,1,1)}
+    ]
+  },
+  {
+    theme:'Любовь',
+    text:'Ты влюбляешься. Как это проявляется в тебе?',
+    options:[
+      {t:'Всё внутри переворачивается: мир становится ярче, острее, невыносимее.', s:v(0,2,1,0,1,0,0,1,0,0,2,0,0,1,0)},
+      {t:'Я становлюсь нежнее, внимательнее — хочется заботиться и быть нужным.', s:v(0,2,0,2,1,0,0,0,1,0,1,1,0,0,0)},
+      {t:'Я начинаю думать: а стоит ли? Что это даст нам обоим?', s:v(2,1,1,0,0,2,0,0,0,2,0,1,0,0,1)},
+      {t:'Я пишу, говорю, сочиняю — любовь требует быть выраженной.', s:v(1,2,1,0,1,1,0,1,0,0,2,0,0,1,1)},
+      {t:'Я радуюсь как ребёнок: пир, вино, музыка, — жизнь должна звенеть.', s:v(0,2,0,1,2,0,0,0,2,0,2,0,0,0,0)}
+    ]
+  },
+  {
+    theme:'Несправедливость',
+    text:'Ты видишь, как сильного обижают, а закон бессилен. Твоя первая мысль?',
+    options:[
+      {t:'Нужно изменить закон — и я готов этим заняться.', s:v(2,1,0,2,2,0,0,2,0,0,1,1,0,1,1)},
+      {t:'Нужно встать рядом с обиженным, даже если это опасно.', s:v(0,2,1,1,2,0,0,1,0,0,2,0,0,1,1)},
+      {t:'Таков мир: сильные всегда были сильнее. Надо учиться жить в этом.', s:v(2,0,1,0,0,1,2,0,0,2,0,1,1,0,1)},
+      {t:'Это возмущает меня до дрожи — и я буду кричать об этом, пока меня не услышат.', s:v(0,2,1,0,2,0,0,2,0,0,2,0,0,1,1)},
+      {t:'Я задумаюсь: что такое справедливость вообще? Есть ли она вне нас?', s:v(2,1,1,0,0,2,0,2,0,1,0,1,0,2,1)}
+    ]
+  },
+  {
+    theme:'Собственные ошибки',
+    text:'Ты понимаешь, что совершил серьёзную ошибку, которая задела других. Ты…',
+    options:[
+      {t:'Иду и признаюсь прямо, без оправданий — как бы ни было тяжело.', s:v(1,1,1,1,2,0,0,1,0,0,1,1,0,1,1)},
+      {t:'Долго переживаю в одиночестве, прокручивая всё снова и снова.', s:v(1,2,2,0,0,2,0,0,0,1,1,0,0,1,1)},
+      {t:'Стараюсь загладить делом — меньше слов, больше исправлений.', s:v(2,0,0,1,2,0,1,0,0,0,0,2,0,0,1)},
+      {t:'Шучу над собой — иначе я просто не смогу жить дальше.', s:v(1,1,1,0,1,0,0,1,1,0,0,1,2,0,0)},
+      {t:'Пытаюсь понять: что во мне такого, что привело к этой ошибке?', s:v(2,1,2,0,0,2,0,1,0,1,0,1,0,2,1)}
+    ]
+  },
+  {
+    theme:'Перемены',
+    text:'В твоей жизни всё было стабильно — и вдруг всё меняется: город, работа, близкие люди. Ты…',
+    options:[
+      {t:'Чувствую подъём: перемены — это шанс, и я его не упущу.', s:v(0,1,1,0,2,0,0,2,2,0,1,0,0,0,0)},
+      {t:'Тоскую по тому, что было, — и долго не могу привыкнуть к новому.', s:v(0,2,0,0,0,1,2,0,0,1,1,0,0,0,1)},
+      {t:'Анализирую: что из старого стоит сохранить, а что — отпустить.', s:v(2,1,1,0,1,1,0,1,0,0,0,2,0,0,1)},
+      {t:'Принимаю: всё течёт, и я теку вместе с ним.', s:v(1,1,0,0,1,1,0,1,1,0,0,2,0,1,0)},
+      {t:'Сопротивляюсь внутри — но внешне держусь, чтобы не пугать других.', s:v(1,2,0,1,0,1,2,0,0,1,1,0,0,0,1)}
+    ]
+  },
+  {
+    theme:'Искусство',
+    text:'Ты слышишь музыку (или читаешь стихи), которые трогают тебя до слёз. Что это делает с тобой?',
+    options:[
+      {t:'Я чувствую, что прикоснулся к чему-то вечному — и это меня очищает.', s:v(1,2,0,0,0,1,0,0,0,0,1,1,0,2,2)},
+      {t:'Мне хочется тотчас поделиться с кем-то — позвать, рассказать, обнять.', s:v(0,2,0,2,1,0,0,0,1,0,2,0,0,0,0)},
+      {t:'Я задумываюсь: почему именно это меня задело? Что во мне такого?', s:v(2,1,2,0,0,2,0,1,0,1,0,1,0,1,1)},
+      {t:'Мне хочется самому создать что-то — написать, спеть, сыграть.', s:v(1,2,1,0,2,0,0,2,0,0,2,0,0,1,1)},
+      {t:'Я наслаждаюсь красотой, не спрашивая себя ни о чём — просто живу в ней.', s:v(0,2,0,0,0,1,0,0,2,0,1,1,0,0,0)}
+    ]
+  },
+  {
+    theme:'Общество',
+    text:'Ты живёшь в городе, где назревает политический кризис. Твоё поведение?',
+    options:[
+      {t:'Выступаю на площади — я не могу молчать, когда решается судьба общего.', s:v(0,2,0,2,2,0,0,2,0,0,2,0,0,1,1)},
+      {t:'Пишу законы, предлагаю компромиссы — надо спасти город от крайностей.', s:v(2,1,0,2,1,1,1,1,0,0,0,2,0,1,1)},
+      {t:'Задаю встречные вопросы обеим сторонам — пусть сами найдут истину.', s:v(2,0,1,1,1,1,0,2,0,1,0,1,2,1,1)},
+      {t:'Ухожу в себя: политика — грязь, а я хочу жить красиво и тихо.', s:v(1,1,2,0,0,2,0,0,1,0,0,1,0,1,0)},
+      {t:'Поддерживаю сильную руку — порядок важнее свободных споров.', s:v(1,0,0,2,1,0,2,0,0,0,0,1,0,0,2)}
+    ]
+  },
+  {
+    theme:'Дружба',
+    text:'Что для тебя настоящая дружба?',
+    options:[
+      {t:'Верность до конца — даже если друг ошибается, я остаюсь с ним.', s:v(0,2,0,2,1,0,1,0,0,0,1,1,0,0,1)},
+      {t:'Честность: друг — тот, кто скажет тебе правду в лицо, даже горькую.', s:v(2,1,1,1,1,0,0,1,0,0,0,1,0,1,1)},
+      {t:'Радость совместной жизни: пир, разговор, смех — и никакого пафоса.', s:v(0,2,0,2,2,0,0,0,2,0,1,1,0,0,0)},
+      {t:'Общность душ: мы понимаем друг друга без слов, на уровне мысли.', s:v(2,2,1,1,0,1,0,0,0,0,1,0,0,2,1)},
+      {t:'Взаимная польза и уважение — дружба не должна быть слепой.', s:v(2,0,1,1,1,0,1,0,0,1,0,1,0,0,1)}
+    ]
+  },
+  {
+    theme:'Конечность жизни',
+    text:'Ты думаешь о том, что жизнь конечна. Что ты чувствуешь?',
+    options:[
+      {t:'Страх — но я стараюсь не думать об этом, чтобы жить полноценно.', s:v(0,2,0,1,1,0,0,0,1,0,1,0,0,0,0)},
+      {t:'Принятие: всё естественно, и в этой конечности — её красота.', s:v(1,1,0,0,0,2,0,0,1,0,0,2,0,1,1)},
+      {t:'Желание оставить след — книгу, закон, учение, что-то, что переживёт меня.', s:v(1,1,1,1,2,1,0,1,0,0,1,0,0,1,2)},
+      {t:'Горечь: зачем всё это, если всё равно исчезнет?', s:v(1,2,1,0,0,1,0,0,0,2,0,0,1,0,1)},
+      {t:'Любопытство: а что там, за этой чертой? Душа бессмертна — или нет?', s:v(2,1,1,0,0,2,0,2,0,1,0,0,0,2,1)}
+    ]
+  },
+  {
+    theme:'Удовольствия',
+    text:'Тебе предлагают роскошный пир с вином, музыкой и приятной беседой. Ты…',
+    options:[
+      {t:'С радостью иду — жизнь слишком коротка, чтобы отказываться от радости.', s:v(0,1,0,1,2,0,0,0,2,0,1,0,0,0,0)},
+      {t:'Пойду, но буду знать меру: излишество портит удовольствие.', s:v(2,0,0,0,1,1,1,0,0,0,0,2,0,0,1)},
+      {t:'Предпочту тихий ужин с одним близким человеком — без толпы.', s:v(1,2,2,1,0,1,0,0,0,0,1,1,0,0,0)},
+      {t:'Откажусь: мне важнее провести вечер с книгой или в размышлении.', s:v(2,0,2,0,0,2,0,0,0,1,0,1,0,2,1)},
+      {t:'Пойду — но буду наблюдать за людьми, как за актёрами на сцене.', s:v(2,1,1,0,0,1,0,1,0,1,0,0,2,0,1)}
+    ]
+  },
+  {
+    theme:'Истина',
+    text:'Ты обнаружил истину, которую большинство людей не хочет принимать. Ты…',
+    options:[
+      {t:'Буду говорить её всем, даже если меня не услышат — иначе зачем она мне?', s:v(1,1,2,0,2,0,0,2,0,0,1,0,0,2,2)},
+      {t:'Спрошу себя: а точно ли это истина? Может, я ошибаюсь?', s:v(2,0,1,0,0,2,0,2,0,2,0,1,1,1,1)},
+      {t:'Промолчу: толпа всё равно не поймёт, а мне дороже мой покой.', s:v(1,0,2,0,0,1,0,0,0,1,0,1,0,1,0)},
+      {t:'Напишу об этом — пусть читают те, кто способен.', s:v(2,1,2,0,1,2,0,1,0,0,0,0,0,2,2)},
+      {t:'Буду говорить иронично, намёками — пусть догадываются сами.', s:v(2,0,1,0,1,1,0,1,0,1,0,0,2,0,0)}
+    ]
+  },
+  {
+    theme:'Красота',
+    text:'Ты видишь нечто прекрасное — закат, лицо, статую. Твоя реакция?',
+    options:[
+      {t:'Замираю — и чувствую, что прикоснулся к чему-то божественному.', s:v(0,2,0,0,0,1,0,0,0,0,1,0,0,2,1)},
+      {t:'Хочу запечатлеть — в слове, в рисунке, в памяти.', s:v(1,2,1,0,1,1,0,1,0,0,1,0,0,1,1)},
+      {t:'Радуюсь просто так, без мысли — красота не требует объяснений.', s:v(0,2,0,0,1,0,0,0,2,0,1,1,0,0,0)},
+      {t:'Думаю: что делает её красивой? Гармония? Пропорция? Идея?', s:v(2,0,0,0,0,2,0,1,0,0,0,1,0,1,1)},
+      {t:'Делюсь с кем-то — красота должна быть разделена, иначе она тускнеет.', s:v(0,2,0,2,1,0,0,0,1,0,1,0,0,0,0)}
+    ]
+  },
+  {
+    theme:'Лидерство',
+    text:'Тебя просят повести за собой группу людей в трудном деле. Ты…',
+    options:[
+      {t:'Берусь с жаром — я чувствую, что могу, и не имею права отказаться.', s:v(0,1,0,2,2,0,0,1,0,0,2,0,0,0,1)},
+      {t:'Соглашаюсь, но только если смогу делать это по справедливости.', s:v(2,1,0,2,1,0,1,0,0,0,0,2,0,1,1)},
+      {t:'Отказываюсь: я не создан вести, я создан думать и понимать.', s:v(2,0,2,0,0,2,0,0,0,1,0,1,0,2,1)},
+      {t:'Соглашаюсь, но буду спрашивать мнения других — решение должно быть общим.', s:v(1,1,0,2,1,1,0,1,0,0,0,1,0,0,0)},
+      {t:'Берусь — но буду вести через слово, а не через приказ.', s:v(2,1,1,1,2,0,0,1,0,0,1,0,1,1,1)}
+    ]
+  },
+  {
+    theme:'Критика',
+    text:'Тебя публично и несправедливо критикуют. Твоя реакция?',
+    options:[
+      {t:'Отвечаю жёстко и остро — пусть знают, что со мной так нельзя.', s:v(0,2,2,0,2,0,0,1,0,0,2,0,1,0,0)},
+      {t:'Молчу — но внутри долго ношу эту обиду.', s:v(0,2,1,0,0,1,0,0,0,1,1,0,0,0,0)},
+      {t:'Отвечаю иронично — пусть смеются над глупостью, а не надо мной.', s:v(2,0,1,0,1,0,0,1,0,1,0,0,2,0,0)},
+      {t:'Спрашиваю: а в чём именно я не прав? Может, они видят то, чего я не вижу?', s:v(2,0,0,1,0,2,0,1,0,1,0,1,0,1,1)},
+      {t:'Ухожу в работу — лучшее доказательство это результат.', s:v(2,0,1,0,2,0,0,0,0,0,0,1,0,0,1)}
+    ]
+  },
+  {
+    theme:'Наследие',
+    text:'Если бы ты мог оставить после себя одно, что бы это было?',
+    options:[
+      {t:'Песню или поэму, которую будут петь через столетия.', s:v(1,2,1,0,1,1,0,1,0,0,1,0,0,1,2)},
+      {t:'Законы, по которым город будет жить справедливо.', s:v(2,0,0,2,1,1,1,1,0,0,0,2,0,1,2)},
+      {t:'Учеников, которые пойдут дальше, чем я.', s:v(2,1,0,1,1,1,0,1,0,0,0,1,0,2,1)},
+      {t:'Ничего — я хочу просто хорошо прожить свою жизнь, а не думать о вечности.', s:v(0,1,1,0,1,0,0,0,2,0,0,1,0,0,0)},
+      {t:'Идею — одну, но такую, которая перевернёт мышление людей.', s:v(2,1,2,0,1,2,0,2,0,0,0,0,0,2,2)}
+    ]
+  },
+  {
+    theme:'Смысл',
+    text:'В тихий вечер ты спрашиваешь себя: зачем всё это? Какой ответ ближе?',
+    options:[
+      {t:'Чтобы оставить след — в слове, в деле, в памяти.', s:v(1,1,1,1,2,0,0,0,0,0,1,0,0,1,2)},
+      {t:'Чтобы любить и быть любимым — всё остальное приложится.', s:v(0,2,0,2,1,0,0,0,1,0,2,0,0,0,0)},
+      {t:'Чтобы понять — себя, мир, богов, устройство всего.', s:v(2,1,2,0,0,2,0,1,0,0,0,0,0,2,2)},
+      {t:'Чтобы прожить красиво — в мере, в радости, в согласии с собой.', s:v(1,1,0,0,1,1,0,0,1,0,0,2,0,1,0)},
+      {t:'Честно говоря, я не знаю — и это меня не пугает, а освобождает.', s:v(1,1,2,0,0,2,0,2,0,2,0,1,1,1,0)}
+    ]
+  }
+];
+
+/* =========================================================
+   ПРОФИЛИ 18 АВТОРОВ
+   ========================================================= */
+const authors = {
+  homer: {
+    name:'Гомер',
+    dates:'≈ VIII в. до н. э.',
+    type:'Слепой певец, в чьей памяти живёт целая эпоха',
+    profile:v(5,6,4,8,5,7,8,2,5,5,5,7,2,7,9),
+    portrait:`<p class="drop">Ты — человек памяти. Не той, что хранит даты и факты, а той, что держит в себе целые миры: лица, голоса, запахи, истории. Там, где другие видят разрозненные события, ты складываешь их в единое полотно — и в этом твоя сила.</p>
+    <p>Ты умеешь слушать — по-настоящему, терпеливо, без перебивания. Люди чувствуют это и тянутся к тебе. Ты не самый громкий в комнате, но именно к тебе чаще всего обращаются за советом, потому что знаешь: за твоим спокойствием стоит глубокое понимание.</p>
+    <p>Ты ценишь традиции, не как кандалы, а как корни. Тебе важно знать, откуда ты, кто были твои предшественники, какие истории привели к этому дню. Но ты не консерватор в узком смысле — ты хранитель, а хранитель всегда немного творец.</p>
+    <p>Твоя внутренняя противоречивость — в том, что ты одновременно отстранён и вовлечён. Ты можешь рассказывать о самых страшных и горьких вещах с эпическим спокойствием — и именно это делает твой голос таким убедительным.</p>`,
+    traits:[
+      {h:'Сила',p:'Эпическое спокойствие, умение видеть целое, дар рассказчика.'},
+      {h:'Тень',p:'Склонность жить в прошлом, иногда — уходить от собственной жизни в чужие истории.'},
+      {h:'В любви',p:'Верный, немного отстранённый; любишь глубоко, но не показываешь этого.'},
+      {h:'Призвание',p:'Хранить, собирать, передавать. Ты — мост между поколениями.'}
+    ],
+    address:'<p>Ты — тот, в ком живёт память всего племени. Не бойся своей медлительности: именно в ней рождается то, что переживёт и тебя, и тех, кто тебя не понял. Пой свою песню — даже если кажется, что её никто не слышит. Услышат.</p>'
+  },
+
+  kallinos: {
+    name:'Каллин',
+    dates:'≈ VII в. до н. э., Эфес',
+    type:'Воинственный голос, будящий спящий город',
+    profile:v(4,7,3,9,9,2,7,2,6,3,8,4,2,5,7),
+    portrait:`<p class="drop">Ты — человек призыва. Когда вокруг тебя смятение, ты не впадаешь в уныние — ты встаёшь и зовёшь других за собой. Тебе невыносимо смотреть, как люди сдаются, и ты инстинктивно пытаешься их разбудить.</p>
+    <p>Твоя энергия — заразительна. Ты не убеждаешь логикой, ты зажигаешь. Люди идут за тобой не потому, что ты прав, а потому, что в тебе горит. Это одновременно твой дар и твоя опасность: ты можешь вести за собой и к великому, и к опрометчивому.</p>
+    <p>Ты патриот в самом глубоком смысле — не в узко-национальном, а в смысле любви к своему кругу, к своему делу, к тем, с кем ты связан. Тебе больно, когда твои сдаются без боя.</p>
+    <p>Твоя слабость — нетерпение. Ты не любишь долгих размышлений, тебе нужно действие сейчас. Иногда ты обижаешься на тех, кто не разделяет твоего огня — но они просто другие.</p>`,
+    traits:[
+      {h:'Сила',p:'Энергия, способность зажигать, мужество в критический момент.'},
+      {h:'Тень',p:'Нетерпение, склонность к импульсивным решениям, обиды на "медленных".'},
+      {h:'В любви',p:'Страстный, прямой, немного требовательный — но искренний до конца.'},
+      {h:'Призвание',p:'Будить. Вести. Напоминать людям об их собственной силе.'}
+    ],
+    address:'<p>Твой голос — как труба на рассвете. Но помни: не все обязаны просыпаться в тот же миг, что и ты. Уважай тех, кто идёт медленнее — и иногда слушай тишину. В ней тоже есть правда.</p>'
+  },
+
+  tyrtaeus: {
+    name:'Тиртей',
+    dates:'≈ VII в. до н. э., Спарта / Афины',
+    type:'Поэт гражданской доблести, слагающий гимны общему долгу',
+    profile:v(5,6,2,10,8,3,8,2,6,3,7,5,2,5,8),
+    portrait:`<p class="drop">Ты — человек общего. Не в смысле "растворённый в толпе", а в смысле "связанный с целым". Тебе важно быть частью чего-то большего, чем ты сам: семьи, дела, народа, идеи. И ты готов ради этого целого жертвовать личным.</p>
+    <p>Ты ценишь дисциплину, порядок, иерархию — не из страха, а из глубокого чувства, что без этого всё рассыпается. Тебе близка мысль: "общее спасение — в согласии всех". Ты не любишь выскочек, но уважаешь тех, кто служит.</p>
+    <p>В тебе есть суровая красота — та, что в строю, в общем ритме, в слаженной работе. Ты не романтик в обычном смысле, но в тебе есть свой романтизм — романтизм долга.</p>
+    <p>Твоя внутренняя борьба — между желанием требовать от других и пониманием, что не все способны на то, на что способен ты. Ты учишься мягкости, но она даётся тебе с трудом.</p>`,
+    traits:[
+      {h:'Сила',p:'Верность, дисциплина, способность держать строй, когда другие бегут.'},
+      {h:'Тень',p:'Слишком строг к себе и другим, плохо понимает "слабых".'},
+      {h:'В любви',p:'Верный до конца, но не показывает нежности — она для тебя в деле, а не в словах.'},
+      {h:'Призвание',p:'Собирать, объединять, удерживать. Ты — клей, на котором держатся сообщества.'}
+    ],
+    address:'<p>Ты — тот, на ком держится общее дело. Но помни: целое состоит из отдельных, и каждый из них — тоже святыня. Научись видеть не только строй, но и лицо в строю.</p>'
+  },
+
+  solon: {
+    name:'Солон',
+    dates:'≈ 638–558 до н. э., Афины',
+    type:'Законодатель-поэт, ищущий меру между крайностями',
+    profile:v(8,5,5,9,7,5,7,5,6,4,4,9,3,6,7),
+    portrait:`<p class="drop">Ты — человек меры. Там, где другие видят два полюса, ты ищешь средину. Ты не любишь крайностей — ни в богатстве, ни в бедности, ни в страсти, ни в равнодушии. Твоя мудрость — в балансе.</p>
+    <p>Ты справедлив, но не фанатично. Ты понимаешь, что абсолютная справедливость невозможна, и потому стараешься о лучшей из достижимых. Ты готов к компромиссу — но не к предательству принципа.</p>
+    <p>Тебе доверяют, потому что ты не принадлежишь ни к одной из враждующих сторон. Ты — арбитр, и это одновременно твоя сила и твоя одинокая позиция: обе стороны иногда подозревают тебя в тайном сочувствии к другой.</p>
+    <p>Ты пишешь (или думаешь, или говоришь) — и в твоих словах всегда есть практический смысл. Ты не любишь пустой красоты, тебе нужно, чтобы слово работало.</p>`,
+    traits:[
+      {h:'Сила',p:'Справедливость, практическая мудрость, способность слышать обе стороны.'},
+      {h:'Тень',p:'Склонность к сомнениям, иногда — излишний компромисс, усталость от всех.'},
+      {h:'В любви',p:'Верный, надёжный, но не бурный. Твоя любовь — это забота, а не пожар.'},
+      {h:'Призвание',p:'Уравновешивать. Ты — тот, кто не даёт миру распасться на части.'}
+    ],
+    address:'<p>Ты — тот, кого ищут, когда всё шатается. Но помни: даже самый мудрый арбитр — живой человек. Разреши себе иногда быть несправедливым в мелочах, чтобы оставаться справедливым в главном.</p>'
+  },
+
+  theognis: {
+    name:'Феогнид',
+    dates:'≈ VI в. до н. э., Мегара',
+    type:'Аристократ духа, скорбящий об утрате прежнего порядка',
+    profile:v(6,6,7,4,4,6,9,2,3,7,5,5,5,6,6),
+    portrait:`<p class="drop">Ты — человек качества. Для тебя важно не "сколько", а "каково". Ты ценишь тонкость, воспитание, глубину — и страдаешь, когда мир вокруг грубеет. Тебе кажется, что лучшее уходит, а на его место приходит нечто пошлое и шумное.</p>
+    <p>Ты аристократ — но не в смысле богатства, а в смысле духа. Ты веришь, что есть люди "хорошие" и "дурные" — и не по рождению, а по внутреннему устройству. И ты горюешь, когда "дурные" получают власть.</p>
+    <p>Ты консерватор, но не глупый: ты видишь, что мир меняется, и это тебя ранит. Ты пишешь (или думаешь) с горечью — и в этой горечи есть своя красота.</p>
+    <p>Твоя слабость — в том, что ты иногда путаешь "старое" с "хорошим". Не всё, что было, было прекрасно — и не всё, что приходит, приходит во зло.</p>`,
+    traits:[
+      {h:'Сила',p:'Верность высоким стандартам, тонкий вкус, способность видеть пошлое.'},
+      {h:'Тень',p:'Горечь, снобизм, склонность идеализировать прошлое.'},
+      {h:'В любви',p:'Избирательный, верный, но требовательный. Ты не любишь "кого попало".'},
+      {h:'Призвание',p:'Хранить достоинство, даже когда мир вокруг его теряет.'}
+    ],
+    address:'<p>Ты — тот, кто не даёт планке опуститься. Но помни: иногда то, что кажется тебе "новым и пошлым", — это просто новая форма той же вечной красоты. Будь открыт.</p>'
+  },
+
+  archilochus: {
+    name:'Архилох',
+    dates:'≈ VII в. до н. э., Парос',
+    type:'Бунтарь с лирой, поющий правду без прикрас',
+    profile:v(4,9,9,2,7,4,3,8,5,5,9,3,7,4,4),
+    portrait:`<p class="drop">Ты — человек страсти и правды. Ты не умеешь (и не хочешь) сдерживаться, когда тебя задевает. Твоё слово — как стрела: быстрое, точное, ранящее. Ты говоришь то, что думаешь, — и не износишь маску, даже если это опасно.</p>
+    <p>Ты индивидуалист в самом сильном смысле: твой опыт, твоя боль, твоя радость — для тебя важнее любых общественных норм. Ты не боишься быть "неприличным" — ты боишься быть лживым.</p>
+    <p>В тебе живёт и ярость, и нежность, и ирония, и отчаяние — и всё это в одном дыхании. Ты не делишь мир на "высокое" и "низкое": для тебя всё настоящее — высокое.</p>
+    <p>Твоя тень — в том, что твоя прямота иногда ранит тех, кого ты не хотел ранить. И ты не всегда умеешь отличить правду от желания отомстить.</p>`,
+    traits:[
+      {h:'Сила',p:'Абсолютная искренность, смелость, живой нерв, свобода от лицемерия.'},
+      {h:'Тень',p:'Резкость, обидчивость, склонность к саморазрушению в аффекте.'},
+      {h:'В любви',p:'Бурный, ревнивый, страстный — и способный на самое нежное.'},
+      {h:'Призвание',p:'Говорить правду — даже ту, от которой все отворачиваются.'}
+    ],
+    address:'<p>Ты — голос того, что в людях живёт, но они боятся сказать. Но помни: твоя стрела, однажды выпущенная, не возвращается. Научись отличать правду от гнева — и ты станешь ещё сильнее.</p>'
+  },
+
+  semonides: {
+    name:'Семонид',
+    dates:'≈ VII в. до н. э., Аморгос',
+    type:'Суровый наблюдатель, видящий изнанку человеческой природы',
+    profile:v(6,5,6,3,3,7,6,4,2,9,4,5,8,4,5),
+    portrait:`<p class="drop">Ты — человек трезвого взгляда. Ты видишь людей такими, какие они есть — и это зрелище тебя не радует. Ты не злой, но ты пессимист: тебе кажется, что большинство людей глупы, мелки, себялюбивы — и ты не делаешь из этого секрета.</p>
+    <p>Ты сатирик по природе: ты любишь разоблачать, показывать изнанку, снимать маски. В тебе есть радость разоблачения — но за ней часто стоит боль: ты хотел бы, чтобы люди были лучше.</p>
+    <p>Ты не доверяешь красивым словам. Там, где другие умиляются, ты ищешь подвох. Это делает тебя проницательным — но иногда и несправедливым.</p>
+    <p>Твоя глубинная тоска — в том, что ты хотел бы верить в людей, но не можешь. И иногда ты пропускаешь момент, когда человек действительно хорош, потому что ищешь в нём изъян.</p>`,
+    traits:[
+      {h:'Сила',p:'Проницательность, честный взгляд, иммунитет к лести и самообману.'},
+      {h:'Тень',p:'Пессимизм, цинизм, неспособность увидеть хорошее, когда оно есть.'},
+      {h:'В любви',p:'Подозрительный, требующий доказательств; но если поверит — то до конца.'},
+      {h:'Призвание',p:'Срывать маски. Даже если правда неприятна.'}
+    ],
+    address:'<p>Ты видишь то, что другие не хотят видеть — и это твой дар. Но помни: даже в самом мелком человеке есть искра. Попробуй иногда искать её — и ты увидишь, что мир не так уж плох.</p>'
+  },
+
+  hipponax: {
+    name:'Гиппонакт',
+    dates:'≈ VI в. до н. э., Эфес / Колофон',
+    type:'Народный насмешник, говорящий языком площади',
+    profile:v(4,7,7,3,6,3,4,7,5,5,7,3,9,3,3),
+    portrait:`<p class="drop">Ты — человек площади и базара. Ты говоришь так, как говорят простые люди — без украшений, без высоких слов, с сочным, иногда грубоватым юмором. Ты не боишься "низких" тем — для тебя в них больше жизни, чем в возвышенных рассуждениях.</p>
+    <p>Ты насмешник, и твоя насмешка — народная, прямая, без интеллектуальных ухищрений. Ты любишь высмеивать глупость, жадность, лицемерие — и делаешь это так, что смеётся вся улица.</p>
+    <p>В тебе есть что-то от шута, который говорит правду через смех. Ты не претендуешь на глубину — но в твоей "поверхностности" больше честности, чем в чьём-то мудрствовании.</p>
+    <p>Твоя тень — в том, что ты иногда переходишь границу между насмешкой и жестокостью. И тогда смех перестаёт быть целительным и становится оружием.</p>`,
+    traits:[
+      {h:'Сила',p:'Живой язык, народный юмор, способность смеяться над сильным.'},
+      {h:'Тень',p:'Грубость, склонность к злой насмешке, обиды на "важных".'},
+      {h:'В любви',p:'Прямой, немного насмешливый, но тёплый с "своими".'},
+      {h:'Призвание',p:'Смешить и тем самым — освобождать. Ты — голос тех, кого не слышат.'}
+    ],
+    address:'<p>Ты — тот, кто не даёт важным слишком важничать. Но помни: смех — это дар, а не дубина. Научись смеяться и над собой — и твоя сила станет вдесятеро больше.</p>'
+  },
+
+  alcaeus: {
+    name:'Алкей',
+    dates:'≈ 620–580 до н. э., Митилена',
+    type:'Политический боец, поющий о дружбе и изгнании',
+    profile:v(5,8,6,7,8,3,6,4,5,5,8,4,3,5,6),
+    portrait:`<p class="drop">Ты — человек действия и страсти. Ты не создан для кабинета — ты создан для площади, для заговора, для пира с друзьями, где решаются судьбы. Ты политик от природы — не в смысле карьеры, а в смысле вовлечённости в общее.</p>
+    <p>Ты глубоко предан друзьям — и эта преданность для тебя важнее любых принципов. Ты готов идти за ними в изгнание, в бой, в заговор. И именно в этой преданности — твоя красота и твоя опасность.</p>
+    <p>Ты пишешь (или говоришь) с огнём. Твои слова — как мечи. Ты любишь вино, музыку, мужскую дружбу — и ненавидишь трусость и предательство.</p>
+    <p>Твоя тень — в том, что ты иногда путаешь личную месть с политической борьбой. И тогда то, что кажется тебе справедливостью, становится просто страстью.</p>`,
+    traits:[
+      {h:'Сила',p:'Мужская дружба, политическая смелость, страстная прямота.'},
+      {h:'Тень',p:'Склонность к заговорам, обидчивость, путаница между личным и общим.'},
+      {h:'В любви',p:'Страстный, немного грубый, но преданный. Пир и битва — твой ритм.'},
+      {h:'Призвание',p:'Бороться за своё — и петь об этой борьбе.'}
+    ],
+    address:'<p>Ты — тот, кто не бросает своих. Но помни: иногда самый смелый поступок — это не идти в бой, а остановиться и подумать. Твои друзья любят тебя не за то, что ты всегда прав, а за то, что ты настоящий.</p>'
+  },
+
+  sappho: {
+    name:'Сапфо',
+    dates:'≈ 630–570 до н. э., Лесбос',
+    type:'Голос любви, превращающей боль в песню',
+    profile:v(3,10,7,5,4,8,5,5,5,5,9,4,2,8,5),
+    portrait:`<p class="drop">Ты — человек чувства в самом полном смысле. Ты не просто испытываешь эмоции — ты живёшь в них, как в другом измерении. Для тебя мир — это не набор фактов, а набор переживаний, и каждое из них имеет свой цвет, свой запах, свою музыку.</p>
+    <p>Ты любишь — и это слово для тебя означает всё: любовь к человеку, к подруге, к цветку, к луне, к воспоминанию. Ты не разделяешь любовь на "высокую" и "низкую" — для тебя всякая настоящая любовь священна.</p>
+    <p>Ты создаёшь вокруг себя круг — маленький, тёплый, избранный. В этом кругу ты — и учитель, и мать, и подруга. Ты учишь красоте, нежности, вниманию к мелочам.</p>
+    <p>Твоя тень — в том, что твоя чувствительность делает тебя уязвимой. Ты страдаешь глубже других — и иногда эта боль становится невыносимой. Ты учишься не разрушаться от неё, а превращать её в песню.</p>`,
+    traits:[
+      {h:'Сила',p:'Глубина чувства, способность превращать боль в красоту, внимание к мелочам.'},
+      {h:'Тень',p:'Уязвимость, ревность, склонность к саморазрушению в страсти.'},
+      {h:'В любви',p:'Всепоглощающая, нежная, требующая полной отдачи.'},
+      {h:'Призвание',p:'Петь о том, что другие боятся почувствовать.'}
+    ],
+    address:'<p>Ты — та, в ком любовь нашла свой самый чистый голос. Но помни: твоя чувствительность — это не слабость, а дар. Не бойся её — и не бойся жить. Даже если больно. Песня рождается из боли — но она для радости.</p>'
+  },
+
+  anacreon: {
+    name:'Анакреонт',
+    dates:'≈ 570–485 до н. э., Теос',
+    type:'Певец радости, вина и мимолётной любви',
+    profile:v(3,8,6,5,6,4,4,4,9,2,7,5,4,4,3),
+    portrait:`<p class="drop">Ты — человек радости. Не той надрывной, что через силу, а той лёгкой, что идёт от самой природы. Ты умеешь радоваться мелочам: вину, цветку, улыбке, хорошей песне. И в этом умении — твоя мудрость.</p>
+    <p>Ты не любишь пафоса. Там, где другие говорят о "высоком предназначении", ты отвечаешь: "давайте выпьем и споём". И это не бегство — это выбор. Ты считаешь, что жизнь слишком коротка, чтобы тратить её на мрачность.</p>
+    <p>Ты любишь — но твоя любовь лёгкая, игривая, без трагизма. Ты не требуешь вечности от мгновения — ты умеешь жить в нём.</p>
+    <p>Твоя тень — в том, что ты иногда избегаешь глубоких вопросов, прячась за улыбкой. И тогда лёгкость становится бегством, а не мудростью.</p>`,
+    traits:[
+      {h:'Сила',p:'Лёгкость, умение радоваться, жизнерадостность, отсутствие пафоса.'},
+      {h:'Тень',p:'Склонность избегать серьёзного, поверхностность в трудные моменты.'},
+      {h:'В любви',p:'Игривый, нежный, неверный — но искренний в каждое мгновение.'},
+      {h:'Призвание',p:'Напоминать, что жизнь — это праздник, а не экзамен.'}
+    ],
+    address:'<p>Ты — тот, кто учит других радоваться. Но помни: иногда слезы тоже нужны — и твоя лёгкость станет ещё ценнее, если ты позволишь себе иногда быть серьёзным. Настоящая радость знает и печаль.</p>'
+  },
+
+  aristotle: {
+    name:'Аристотель',
+    dates:'384–322 до н. э., Стагира',
+    type:'Учитель, раскладывающий мир по полкам',
+    profile:v(10,4,6,6,5,9,7,5,6,3,3,9,3,6,8),
+    portrait:`<p class="drop">Ты — человек системы. Там, где другие видят хаос, ты видишь структуру. Ты любишь классифицировать, различать, понимать, как что устроено. Для тебя мир — это огромная книга, которую можно (и нужно) прочесть.</p>
+    <p>Ты ценишь меру во всём — и в этом твоя главная добродетель. Ты не любишь крайностей: ни в страсти, ни в аскетизме, ни в мысли. Ты ищешь "золотую середину" — и находишь её чаще, чем другие.</p>
+    <p>Ты учитель по природе. Ты не просто знаешь — ты хочешь, чтобы и другие знали. Ты терпелив, методичен, и в тебе есть радость объяснения.</p>
+    <p>Твоя тень — в том, что ты иногда сводишь живое к схеме. И тогда то, что должно быть понято сердцем, ты пытаешься разложить по категориям — и упускаешь суть.</p>`,
+    traits:[
+      {h:'Сила',p:'Системность, ясность, способность видеть целое в деталях.'},
+      {h:'Тень',p:'Склонность к сухости, недооценка иррационального.'},
+      {h:'В любви',p:'Верный, спокойный, заботливый — но не бурный.'},
+      {h:'Призвание',p:'Упорядочивать, объяснять, учить. Ты — архитектор знания.'}
+    ],
+    address:'<p>Ты — тот, кто даёт миру форму. Но помни: не всё в мире поддаётся классификации. Иногда самое важное — это то, что не укладывается ни в одну категорию. Позволь себе иногда просто чувствовать — без анализа.</p>'
+  },
+
+  sophocles: {
+    name:'Софокл',
+    dates:'≈ 496–406 до н. э., Колон',
+    type:'Трагик, видящий в судьбе величие и ужас',
+    profile:v(7,7,5,7,5,8,8,4,5,6,6,8,3,7,8),
+    portrait:`<p class="drop">Ты — человек трагического чувства жизни. Ты видишь мир не как место, где всё можно исправить, а как место, где человек сталкивается с тем, что сильнее его. И в этом столкновении — его величие.</p>
+    <p>Ты ценишь достоинство. Для тебя важно, как человек несёт своё бремя — не важно, избежал ли он его. Ты уважаешь тех, кто идёт до конца, даже если конец — гибель.</p>
+    <p>Ты традиционалист, но не слепой: ты видишь, что старый порядок рушится, и тебе больно. Но ты не злишься на новое — ты оплакиваешь старое.</p>
+    <p>В тебе есть гармония — та, что рождается из принятия противоречий. Ты не пытаешься разрешить трагедию, ты её изображаешь — и в этом изображении есть очищение.</p>`,
+    traits:[
+      {h:'Сила',p:'Чувство меры, достоинство, способность видеть трагедию без отчаяния.'},
+      {h:'Тень',p:'Смирение перед судьбой, иногда — слишком пассивное.'},
+      {h:'В любви',p:'Верный, сдержанный, глубокий. Любовь для тебя — это долг и уважение.'},
+      {h:'Призвание',p:'Показывать, как человек остаётся человеком даже перед лицом неизбежного.'}
+    ],
+    address:'<p>Ты — тот, кто учит достоинству. Но помни: не всё, что кажется судьбой, действительно ею является. Иногда то, что ты принимаешь как неизбежное, можно изменить — и ты имеешь на это право.</p>'
+  },
+
+  euripides: {
+    name:'Еврипид',
+    dates:'≈ 480–406 до н. э., Афины',
+    type:'Скептик, ставящий под вопрос всё святое',
+    profile:v(7,8,7,4,5,7,3,8,4,7,7,4,6,5,6),
+    portrait:`<p class="drop">Ты — человек вопроса. Там, где другие принимают, ты сомневаешься. Там, где другие благоговеют, ты спрашиваешь: "а почему?". Ты не боишься разрушать старые истины — даже если они кажутся святыми.</p>
+    <p>Ты психолог: тебе интересно, что движет людьми, особенно в крайних ситуациях. Ты любишь показывать "изнанку" героев — их слабости, страхи, противоречия. И в этом нет цинизма — есть честность.</p>
+    <p>Ты сочувствуешь слабым — женщинам, рабам, побеждённым. Ты один из первых, кто дал им голос. Для тебя нет "низких" людей — есть только несправедливый мир.</p>
+    <p>Твоя тень — в том, что твой скептицизм иногда разрушает больше, чем нужно. И тогда ты остаёшься один среди руин старых истин — без новых.</p>`,
+    traits:[
+      {h:'Сила',p:'Скептицизм, психологическая глубина, сочувствие к слабым.'},
+      {h:'Тень',p:'Склонность к разрушению, одиночество, утрата опор.'},
+      {h:'В любви',p:'Понимающий, сочувствующий, но видящий все трещины.'},
+      {h:'Призвание',p:'Задавать неудобные вопросы — и защищать тех, кого не слышат.'}
+    ],
+    address:'<p>Ты — тот, кто не даёт миру успокоиться на ложных истинах. Но помни: после разрушения нужно строить. Твой скептицизм — это дар, но он должен служить чему-то, а не просто разрушать.</p>'
+  },
+
+  protagoras: {
+    name:'Протагор',
+    dates:'≈ 490–420 до н. э., Абдеры',
+    type:'Мудрец, для которого человек — мера всего',
+    profile:v(8,5,8,4,5,8,3,9,6,5,4,6,6,5,6),
+    portrait:`<p class="drop">Ты — человек относительности. Ты не веришь в абсолютные истины — для тебя каждая истина истинна для кого-то. "Человек есть мера всех вещей" — это не цинизм, а твоё глубокое убеждение.</p>
+    <p>Ты учитель — но не тот, что даёт ответы, а тот, что учит думать. Ты любишь спор, дискуссию, столкновение мнений. Для тебя истина рождается в диалоге, а не в монологе.</p>
+    <p>Ты ценишь разнообразие: ты путешествуешь, слушаешь, учишься у разных людей. Ты не боишься менять мнение — для тебя это не слабость, а честность.</p>
+    <p>Твоя тень — в том, что твой релятивизм иногда лишает тебя почвы. И тогда ты не можешь решительно встать ни за что — потому что видишь правду в каждой стороне.</p>`,
+    traits:[
+      {h:'Сила',p:'Открытость, способность видеть разные стороны, дар учителя.'},
+      {h:'Тень',p:'Нерешительность, утрата собственных опор, чрезмерная терпимость.'},
+      {h:'В любви',p:'Понимающий, гибкий, но иногда — слишком далекий.'},
+      {h:'Призвание',p:'Учить думать — и не бояться сомневаться.'}
+    ],
+    address:'<p>Ты — тот, кто учит мир видеть множественность. Но помни: даже в мире относительностей есть что-то абсолютное — например, достоинство каждого человека. Найди свою меру — и ты станешь ещё мудрее.</p>'
+  },
+
+  horace: {
+    name:'Гораций',
+    dates:'65–8 до н. э., Венузия',
+    type:'Поэт золотой середины, поющий "лови день"',
+    profile:v(7,5,6,5,4,7,6,4,7,3,4,10,5,5,6),
+    portrait:`<p class="drop">Ты — человек меры и момента. Ты не гонишься за великим — ты умеешь радоваться малому. Для тебя счастье — не в подвиге, а в тихом саду, в хорошей книге, в дружеской беседе.</p>
+    <p>Ты живёшь по принципу "лови день" — но не в смысле гедонизма, а в смысле внимания к настоящему. Ты не откладываешь жизнь на потом — ты живёшь её сейчас, полностью.</p>
+    <p>Ты ценишь независимость — но не ту, что в одиночестве, а ту, что в свободе от чужих мнений. Ты не зависишь ни от богатства, ни от славы, ни от толпы.</p>
+    <p>Твоя тень — в том, что твоя умеренность иногда превращается в осторожность. И тогда ты пропускаешь моменты, когда нужно рискнуть.</p>`,
+    traits:[
+      {h:'Сила',p:'Умеренность, умение радоваться малому, независимость духа.'},
+      {h:'Тень',p:'Излишняя осторожность, избегание крайностей там, где они нужны.'},
+      {h:'В любви',p:'Нежный, верный, без драм. Любовь для тебя — это тихое счастье.'},
+      {h:'Призвание',p:'Напоминать, что счастье — рядом, и его не нужно завоевывать.'}
+    ],
+    address:'<p>Ты — тот, кто знает секрет: счастье не в великом, а в внимании. Но помни: иногда жизнь требует от нас большего, чем тихий сад. Не бойся иногда выйти за пределы меры — и ты увидишь, что за ней тоже есть красота.</p>'
+  },
+
+  socrates: {
+    name:'Сократ',
+    dates:'470–399 до н. э., Афины',
+    type:'Ироничный искатель, знающий только то, что ничего не знает',
+    profile:v(9,5,8,5,6,9,5,7,6,4,5,7,8,7,7),
+    portrait:`<p class="drop">Ты — человек вопроса. Не того вопроса, что ищет ответ, а того, что сам становится образом жизни. Ты не знаешь — и гордишься этим. Для тебя незнание — не стыд, а начало.</p>
+    <p>Ты любишь диалог — не спор, а именно диалог. Ты задаёшь вопросы, притворяясь непонимающим, — и постепенно твой собеседник сам приходит к истине. Это твой метод: не учить, а помогать родить мысль.</p>
+    <p>Ты ироничен — но твоя ирония не злая. Ты смеёшься над самоуверенностью, над мнимой мудростью — и в этом смехе есть любовь.</p>
+    <p>Твоя тень — в том, что твоя ирония иногда ранит. И не все понимают, что за твоими вопросами — забота, а не насмешка.</p>`,
+    traits:[
+      {h:'Сила',p:'Ирония, способность задавать вопросы, бесстрашие перед мнением толпы.'},
+      {h:'Тень',p:'Раздражающая манера, иногда — уход от собственных ответов.'},
+      {h:'В любви',p:'Верный, но отстранённый; больше друг, чем страстный возлюбленный.'},
+      {h:'Призвание',p:'Будить. Задавать вопросы. Напоминать, что мудрость начинается с незнания.'}
+    ],
+    address:'<p>Ты — тот, кто знает, что не знает. Это высшая форма мудрости. Но помни: иногда люди ждут от тебя не вопроса, а ответа. И ты имеешь право его дать — даже если он неполон.</p>'
+  },
+
+  plato: {
+    name:'Платон',
+    dates:'≈ 428–348 до н. э., Афины',
+    type:'Философ, видящий за вещами — идеи',
+    profile:v(8,7,7,6,4,9,6,7,5,4,6,6,4,10,8),
+    portrait:`<p class="drop">Ты — человек идеи. Для тебя видимый мир — лишь тень мира настоящего, мира смыслов, форм, вечных истин. Ты живёшь в двух мирах сразу — и это одновременно твой дар и твоя мука.</p>
+    <p>Ты идеалист — не в смысле наивности, а в смысле убеждения, что есть нечто большее, чем то, что мы видим. Ты ищешь это большее — в математике, в любви, в мысли, в красоте.</p>
+    <p>Ты любишь — но твоя любовь — это восхождение. От красивого тела — к красивой душе, от красивой души — к красивой идее. Ты не отрицаешь земную любовь, но видишь в ней лишь ступень.</p>
+    <p>Твоя тень — в том, что ты иногда презираешь земное. И тогда ты перестаёшь жить в этом мире — а живёшь только в мире идей.</p>`,
+    traits:[
+      {h:'Сила',p:'Способность видеть за вещами — смыслы, идеализм, глубина любви.'},
+      {h:'Тень',p:'Презрение к земному, оторванность, утопизм.'},
+      {h:'В любви',p:'Восходящая: от тела к душе, от души к идее.'},
+      {h:'Призвание',p:'Напоминать, что за видимым — невидимое. И оно важнее.'}
+    ],
+    address:'<p>Ты — тот, кто видит то, что другие не видят. Но помни: идеи живут в мире — а мир живёт в людях. Не забывай спускаться из пещеры идей обратно к огню. Там тоже есть правда.</p>'
+  }
+};
+
+/* =========================================================
+   СОСТОЯНИЕ И ЛОГИКА
+   ========================================================= */
+const state = {
+  current:0,
+  answers:new Array(questions.length).fill(null),
+  scores:null
+};
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startQuiz(){
+  state.current = 0;
+  state.answers = new Array(questions.length).fill(null);
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[state.current];
+  const total = questions.length;
+  document.getElementById('qNum').textContent = state.current+1;
+  document.getElementById('qTotal').textContent = total;
+  document.getElementById('qTheme').textContent = q.theme;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('progress').style.width = ((state.current)/total*100)+'%';
+
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option' + (state.answers[state.current]===i?' selected':'');
+    btn.textContent = opt.t;
+    btn.onclick = ()=>selectOption(i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('btnBack').disabled = state.current===0;
+  const isLast = state.current===total-1;
+  const nextBtn = document.getElementById('btnNext');
+  nextBtn.textContent = isLast ? 'Узнать результат ✦' : 'Далее →';
+  nextBtn.disabled = state.answers[state.current]===null;
+}
+
+function selectOption(i){
+  state.answers[state.current] = i;
+  document.querySelectorAll('#qOptions .option').forEach((el,idx)=>{
+    el.classList.toggle('selected', idx===i);
+  });
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion(){
+  if(state.answers[state.current]===null) return;
+  if(state.current < questions.length-1){
+    state.current++;
+    renderQuestion();
+  } else {
+    processResults();
+  }
+}
+
+function prevQuestion(){
+  if(state.current>0){
+    state.current--;
+    renderQuestion();
+  }
+}
+
+function processResults(){
+  showScreen('screen-processing');
+  document.getElementById('progress').style.width = '100%';
+
+  // Считаем баллы по шкалам
+  const scores = new Array(15).fill(0);
+  state.answers.forEach((ansIdx,qIdx)=>{
+    if(ansIdx===null) return;
+    const vec = questions[qIdx].options[ansIdx].s;
+    for(let i=0;i<15;i++) scores[i]+=vec[i];
+  });
+  state.scores = scores;
+
+  // Считаем расстояние до каждого автора
+  const results = [];
+  Object.keys(authors).forEach(key=>{
+    const prof = authors[key].profile;
+    let dist = 0;
+    for(let i=0;i<15;i++){
+      const d = scores[i]-prof[i];
+      dist += d*d;
     }
+    results.push({key, dist});
+  });
+  results.sort((a,b)=>a.dist-b.dist);
+
+  // Анимация фаз
+  const phases = [
+    'Слушаем отклик твоей души…',
+    'Сверяем с голосами восемнадцати…',
+    'Пифия склоняется над треножником…',
+    'Имя проступает из мрамора…'
   ];
-
-  const results = {
-    "А": {
-      icon: "🏛️",
-      title: "ТЫ — СТОИК",
-      teachers: "Марк Аврелий • Сенека • Эпиктет • Зенон",
-      text: "Ты твердо знаешь, что мир делится на то, что от нас зависит, и то, что не зависит. Ты не тратишь энергию на нытье, а фокусируешься на внутреннем стержне. Твоя суперсила — стрессоустойчивость и чувство долга.",
-      advice: "<strong>Совет по учебе:</strong> Используй стоицизм перед экзаменами. Ты не можешь контролировать вопросы в билете, но можешь контролировать свою подготовку и спокойствие."
-    },
-    "Б": {
-      icon: "🍇",
-      title: "ТЫ — ЭПИКУРЕЕЦ",
-      teachers: "Эпикур • Лукреций Кар",
-      text: "Ты не ищешь грубых излишеств — твоя цель <em>атараксия</em> (безмятежность). Ты ценишь простую еду, глубокие разговоры с друзьями и отсутствие страха перед богами и смертью. Твоя суперсила — умение находить радость в мелочах.",
-      advice: "<strong>Совет по учебе:</strong> Избегай выгорания. Эпикуреец учится не ради олимпиад, а ради удовольствия от процесса и спокойной жизни."
-    },
-    "В": {
-      icon: "🐕",
-      title: "ТЫ — КИНИК",
-      teachers: "Диоген Синопский • Антисфен • Кратет",
-      text: "Ты видишь насквозь фальшь общества и пустые ритуалы. Для тебя природа и естественность выше любых норм. Ты не боишься сказать правду в лицо (<em>парресия</em>) и готов жить аскетично ради свободы. Твоя суперсила — независимость мышления.",
-      advice: "<strong>Совет по учебе:</strong> Твой бунтарский дух отлично подходит для эссе с нестандартным подходом, но помни: в академической среде иногда приходится соблюдать правила."
-    },
-    "Г": {
-      icon: "🕊️",
-      title: "ТЫ — ПЛАТОНИК",
-      teachers: "Платон • Сократ • Плотин",
-      text: "Ты живешь в мире идей и смыслов. Материальный мир кажется тебе «тенью на стене пещеры». Ты ищешь абсолютные Справедливость, Красоту и Истину. Твоя суперсила — визионерство и способность видеть глобальные концепции.",
-      advice: "<strong>Совет по учебе:</strong> Тебе отлично даются гуманитарные науки и теория. Главное — не улетать в облака и иногда спускаться на землю для сдачи «домашек»."
-    },
-    "Д": {
-      icon: "🔬",
-      title: "ТЫ — АРИСТОТЕЛИК",
-      teachers: "Аристотель • Теофраст",
-      text: "Ты — ученый и систематизатор. Ты веришь, что истина скрыта в самих вещах, и ее нужно изучать через опыт и логику. Ты сторонник «золотой середины». Твоя суперсила — аналитический ум и практичность.",
-      advice: "<strong>Совет по учебе:</strong> Ты идеальный студент. Твои конспекты, таблицы и логические схемы — эталон. Используй эмпиризм для исследовательских работ."
-    },
-    "Е": {
-      icon: "🗣️",
-      title: "ТЫ — СОФИСТ",
-      teachers: "Протагор • Горгий • Продик",
-      text: "«Человек есть мера всех вещей». Ты не веришь в абсолютную истину. Твое оружие — слово и риторика. Ты прагматик, умеешь адаптироваться и убеждать толпу. Твоя суперсила — коммуникабельность и харизма.",
-      advice: "<strong>Совет по учебе:</strong> Из тебя выйдет отличный юрист, политик или маркетолог. Но помни: Платон критиковал софистов за то, что они ставят форму выше содержания. Используй риторику во благо!"
-    }
-  };
-
-  let currentQuestion = 0;
-  let answers = [];
-
-  function startQuiz() {
-    document.getElementById('start-screen').classList.remove('active');
-    document.getElementById('quiz-screen').classList.add('active');
-    showQuestion();
-  }
-
-  function showQuestion() {
-    const q = questions[currentQuestion];
-    document.getElementById('question').textContent = q.q;
-
-    // Прогресс-бар
-    const progress = document.getElementById('progress');
-    progress.innerHTML = '';
-    for (let i = 0; i < questions.length; i++) {
-      const dot = document.createElement('div');
-      dot.className = 'progress-dot' + (i <= currentQuestion ? ' active' : '');
-      progress.appendChild(dot);
-    }
-
-    // Варианты ответов
-    const optionsDiv = document.getElementById('options');
-    optionsDiv.innerHTML = '';
-    q.options.forEach((opt, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'option';
-      btn.textContent = opt.text;
-      btn.onclick = () => selectAnswer(opt.letter);
-      optionsDiv.appendChild(btn);
-    });
-
-    // Анимация
-    document.getElementById('quiz-screen').style.animation = 'none';
-    setTimeout(() => {
-      document.getElementById('quiz-screen').style.animation = 'fadeIn 0.5s ease';
-    }, 10);
-  }
-
-  function selectAnswer(letter) {
-    answers.push(letter);
-    currentQuestion++;
-    if (currentQuestion < questions.length) {
-      showQuestion();
+  let p=0;
+  const phaseEl = document.getElementById('procPhase');
+  const textEl = document.getElementById('procText');
+  const iv = setInterval(()=>{
+    if(p<phases.length){
+      textEl.textContent = phases[p];
+      phaseEl.textContent = '· '.repeat(p+1);
+      p++;
     } else {
-      showResult();
+      clearInterval(iv);
+      showResult(results);
     }
+  }, 900);
+}
+
+function showResult(results){
+  const topKey = results[0].key;
+  const author = authors[topKey];
+
+  document.getElementById('rName').textContent = author.name;
+  document.getElementById('rType').textContent = author.type;
+  document.getElementById('rDates').textContent = author.dates;
+  document.getElementById('rPortrait').innerHTML = author.portrait;
+
+  // Портрет-иллюстрация (SVG-медальон)
+  const frame = document.getElementById('portraitFrame');
+  frame.innerHTML = buildPortraitSVG(author.name);
+
+  // Грани характера
+  const traits = document.getElementById('rTraits');
+  traits.innerHTML = '';
+  author.traits.forEach(tr=>{
+    const d = document.createElement('div');
+    d.className='trait';
+    d.innerHTML = `<h4>${tr.h}</h4><p>${tr.p}</p>`;
+    traits.appendChild(d);
+  });
+
+  // Обращение
+  document.getElementById('rAddress').innerHTML = author.address;
+
+  // Близкие авторы
+  const runners = document.getElementById('rRunners');
+  runners.innerHTML = '';
+  results.slice(1,4).forEach(r=>{
+    const chip = document.createElement('span');
+    chip.className='chip';
+    chip.textContent = authors[r.key].name;
+    runners.appendChild(chip);
+  });
+
+  state.topKey = topKey;
+  showScreen('screen-result');
+}
+
+function buildPortraitSVG(name){
+  // Стилизованный античный профиль-силуэт в медальоне
+  const initial = name.charAt(0);
+  // Уникальный оттенок для каждого автора
+  const hueMap = {
+    'Г':'#B84A2B','К':'#8B6F47','Т':'#556B2F','С':'#A8873F',
+    'Ф':'#7A5C3E','А':'#C65D3C','Е':'#4A5D23','Г':'#B84A2B',
+    'П':'#6B5B3E','Н':'#9B7E4F','С':'#A8873F','Е':'#4A5D23',
+    'П':'#6B5B3E','Г':'#9B7E4F','С':'#7A5C3E','П':'#A8873F'
+  };
+  const base = '#8B6F47';
+  return `
+  <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="40%">
+        <stop offset="0%" stop-color="#F5E9D0"/>
+        <stop offset="70%" stop-color="#D4B896"/>
+        <stop offset="100%" stop-color="#A8873F"/>
+      </radialGradient>
+      <linearGradient id="bust" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#F5E9D0"/>
+        <stop offset="60%" stop-color="#C9A961"/>
+        <stop offset="100%" stop-color="#8B6F47"/>
+      </linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="0.5"/></filter>
+    </defs>
+    <circle cx="90" cy="90" r="88" fill="url(#bg)"/>
+    <circle cx="90" cy="90" r="82" fill="none" stroke="#A8873F" stroke-width=".5" stroke-dasharray="2 3"/>
+    <!-- Силуэт античного профиля -->
+    <g transform="translate(90,95)" fill="url(#bust)" filter="url(#soft)">
+      <path d="M -28,-45 
+               C -32,-42 -34,-35 -33,-28
+               C -32,-22 -30,-18 -28,-14
+               C -30,-12 -32,-8 -32,-2
+               C -32,4 -30,8 -28,12
+               C -30,14 -34,18 -36,24
+               C -38,30 -38,36 -36,42
+               L -36,55
+               L 30,55
+               L 30,40
+               C 30,32 28,24 24,18
+               C 20,12 18,6 18,0
+               C 18,-8 16,-14 12,-20
+               C 8,-26 4,-32 -2,-38
+               C -8,-44 -16,-48 -22,-48
+               C -26,-48 -28,-47 -28,-45 Z" opacity="0.92"/>
+      <!-- Лавровый венок намёком -->
+      <g stroke="#556B2F" stroke-width="1.2" fill="none" opacity="0.7">
+        <path d="M -20,-42 Q -10,-50 2,-46"/>
+        <path d="M -16,-44 Q -8,-52 4,-48"/>
+      </g>
+    </g>
+    <!-- Инициал -->
+    <text x="90" y="100" text-anchor="middle" font-family="Cinzel, serif" font-size="38" font-weight="600" fill="#5A4A33" opacity="0.35">${initial}</text>
+  </svg>`;
+}
+
+function restart(){
+  state.current = 0;
+  state.answers = new Array(questions.length).fill(null);
+  showScreen('screen-home');
+}
+
+function shareResult(){
+  const author = authors[state.topKey];
+  const text = `Моя душа в зеркале античности — ${author.name}. ${author.type}. Пройди тест и узнай, кто ты из 18 великих.`;
+  if(navigator.share){
+    navigator.share({title:'Душа античности',text,url:location.href}).catch(()=>{});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text+' '+location.href).then(()=>{
+      alert('Скопировано! Теперь можешь поделиться с друзьями.');
+    });
+  } else {
+    prompt('Скопируй текст:', text);
   }
-
-  function showResult() {
-    // Подсчет
-    const counts = {};
-    answers.forEach(a => counts[a] = (counts[a] || 0) + 1);
-    const winner = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
-    const r = results[winner];
-
-    document.getElementById('result-icon').textContent = r.icon;
-    document.getElementById('result-title').textContent = r.title;
-    document.getElementById('result-teachers').textContent = r.teachers;
-    document.getElementById('result-text').innerHTML = r.text;
-    document.getElementById('result-advice').innerHTML = r.advice;
-
-    document.getElementById('quiz-screen').classList.remove('active');
-    document.getElementById('result-screen').classList.add('active');
-  }
-
-  function restart() {
-    currentQuestion = 0;
-    answers = [];
-    document.getElementById('result-screen').classList.remove('active');
-    document.getElementById('start-screen').classList.add('active');
-  }
+}
 </script>
-
 </body>
 </html>
